@@ -267,7 +267,7 @@ class _GameHomePageState extends State<GameHomePage> {
   int _stockTepung = 0;
   int _stockSambal = 0;
   Map<String, int> _upgrades = {'kompor': 1, 'kulkas': 0, 'spanduk': 0};
-  List> _pendingActions = [];
+  List _pendingActions = [];
 
   // Rencana Harian (Fase Persiapan)
   int _buyAyam = 15;
