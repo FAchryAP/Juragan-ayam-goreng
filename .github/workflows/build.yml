@@ -1,8 +1,8 @@
-name: Build APK Juragan Ayam Goreng
+name: Build APK & AAB (Play Store Ready)
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
@@ -22,22 +22,30 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.24.5'
           channel: 'stable'
+          cache: true
 
-      - name: Initialize Android project structure if missing
-        run: |
-          if [ ! -d "android" ]; then
-            flutter create --org id.my.fachryap --project-name juragan_ayam .
-          fi
+      - name: Generate missing Android platform files (jika belum ada)
+        run: flutter create --platforms=android .
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build Release APK
+      - name: Build APK (untuk tes di HP)
         run: flutter build apk --release
+
+      - name: Build AAB (untuk Google Play Store)
+        run: flutter build appbundle --release
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: juragan-ayam-goreng-apk
+          name: juragan-ayam-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: juragan-ayam-aab
+          path: build/app/outputs/bundle/release/app-release.aab
