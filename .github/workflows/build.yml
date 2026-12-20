@@ -26,7 +26,7 @@ jobs:
           channel: 'stable'
           cache: true
 
-      -- name: Generate missing Android platform files (jika belum ada)
+      - name: Generate missing Android platform files
         run: flutter create --project-name juragan_ayam_goreng --platforms=android .
 
       - name: Install dependencies
