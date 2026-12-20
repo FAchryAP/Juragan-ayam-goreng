@@ -1,14 +1,17 @@
-name: juragan_ayam
-description: Simulasi Gerobak Ayam Goreng Pixel Art
+name: juragan_ayam_tycoon
+description: Juragan Ayam Goreng Tycoon Edition (Offline-First + Server Verification)
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.2.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  google_sign_in: ^6.2.1
 
 dev_dependencies:
   flutter_test:
